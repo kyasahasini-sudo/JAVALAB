@@ -1,40 +1,37 @@
 package javaexp3;
-
-public final class BankAccount {
-
-    private final String owner;
-    private long balance; // Stored in cents
-
-    public BankAccount(String owner, long balance) {
-        if (balance < 0) {
-            throw new IllegalArgumentException("Balance cannot be negative");
+class BankAccount {
+    private double balance;
+    BankAccount(double balance) {
+        if (balance >= 0) {
+            this.balance = balance;
+        } else {
+            this.balance = 0;
         }
-
-        this.owner = owner;
-        this.balance = balance;
     }
-
-    public String getOwner() {
-        return owner;
-    }
-
-    public long getBalance() {
+    public double getBalance() {
         return balance;
     }
-
-    public void deposit(long amount) {
-        if (amount <= 0) {
-            throw new IllegalArgumentException("Deposit must be positive");
+    public void setBalance(double balance) {
+        if (balance >= 0) {
+            this.balance = balance;
+        } else {
+            System.out.println("Invalid balance!");
         }
-
-        balance = Math.addExact(balance, amount);
     }
+}
+class main{
+    public static void main(String[] args) {
 
-    public void withdraw(long amount) {
-        if (amount <= 0 || amount > balance) {
-            throw new IllegalArgumentException("Invalid withdrawal");
-        }
+        BankAccount b = new BankAccount(4000);
+        System.out.println("Initial Balance: " + b.getBalance());
+        b.setBalance(3000);
+        System.out.println("Updated Balance: " + b.getBalance());
+        b.setBalance(-1000);
+        System.out.println("Balance: " + b.getBalance());
+        b.setBalance(0);
+        System.out.println("final Balance: " + b.getBalance());
 
-        balance -= amount;
+        //direct access
+        // b.balance = -500;
     }
 }
