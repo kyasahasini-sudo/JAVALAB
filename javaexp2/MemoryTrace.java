@@ -1,46 +1,35 @@
 package javaexp2;
 
+class Person {
+    String name;
+    Person friend;
+
+    Person(String name) {
+        this.name = name;
+    }
+}
+
 public class MemoryTrace {
-    static final class Person {
-        final String name;
-        final int age;
-        Person friend;
-
-        Person(String name, int age) {
-            this.name = name;
-            this.age = age;
-        }
-    }
-
-    static void greet(Person guest) {
-        System.out.println("3. greet frame: guest -> " + guest.name);
-        System.out.println("   Hello, " + guest.name);
-    }
-
     public static void main(String[] args) {
-        Person alice = new Person("Alice", 21);
-        System.out.println("1. main: alice -> Alice; heap: Alice");
 
-        Person bob = new Person("Bob", 24);
-        alice.friend = bob;
-        System.out.println("2. main: alice -> Alice, bob -> Bob");
-        System.out.println("   heap: Alice.friend -> Bob");
+        Person kyasa = new Person("Kyasa Hasini");
+        System.out.println("Stack: kyasa -> Kyasa Hasini");
+        System.out.println("Heap: Kyasa Hasini");
 
-        greet(bob);
-        System.out.println("4. greet frame has returned");
+        Person bob = new Person("Bob");
+        kyasa.friend = bob;
+
+        System.out.println("Stack: kyasa -> Kyasa Hasini, bob -> Bob");
+        System.out.println("Heap: Kyasa Hasini -> Bob");
 
         bob = null;
-        System.out.println(
-            "5. main: bob -> null; Bob remains reachable through alice.friend"
-        );
+        System.out.println("bob = null");
+        System.out.println("Bob is still linked to Kyasa Hasini");
 
-        alice.friend = null;
-        System.out.println("6. main: alice -> Alice; Alice.friend -> null");
-        System.out.println("   Bob is eligible for garbage collection");
+        kyasa.friend = null;
+        System.out.println("Bob can be garbage collected");
 
-        alice = null;
-        System.out.println(
-            "7. main: alice -> null; Alice is eligible for garbage collection"
-        );
+        kyasa = null;
+        System.out.println("Kyasa Hasini can be garbage collected");
     }
 }
